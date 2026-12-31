@@ -1,0 +1,233 @@
+---
+import '../styles/global.css';
+
+// BASE_URL is "/portfolio" (see astro.config.mjs); files in public/ are served under it.
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const resume = `${base}/Vincent-Tse-Resume.pdf`;
+
+const email = 'vincenttse19@gmail.com';
+const description =
+  'Vincent Tse is a software engineer in San Jose, CA, working across React, React Native and Node.js.';
+
+const sections = [
+  { id: 'about', label: 'About' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'contact', label: 'Contact' },
+];
+
+const steps = ['Scan receipt', 'Choose people', 'Assign items', 'Request'];
+
+const jobs = [
+  {
+    dates: '2022 – 2026',
+    role: 'Software Engineer',
+    company: 'Zync',
+    summary:
+      'Built Node.js services that automate the video generation pipeline end to end, shipped responsive React and Tailwind pages with the design team, integrated YouTube, OpenAI, DailyJS and GCP APIs, and developed the mobile app. Cut GCP costs by about $1,000 a month by provisioning services only when Cloud Tasks had work.',
+  },
+  {
+    dates: '2023 – 2025',
+    role: 'Frontend Engineer, contract',
+    company: 'Riot Games',
+    summary:
+      'Built the Teamfight Tactics season-launch bootcamp site with division leaderboards, player lives and eliminations, rules and FAQ. Migrated the frontend from ASP.NET-served static pages to React.',
+  },
+  {
+    dates: '2021',
+    role: 'Frontend Engineer Intern',
+    company: 'Ohana',
+    summary:
+      'Shipped navigation updates and features for new influencers: onboarding components, email verification, profile claiming and a new landing page.',
+  },
+];
+
+const tools = [
+  'TypeScript',
+  'JavaScript',
+  'React',
+  'React Native',
+  'Expo',
+  'Node.js',
+  'Redux',
+  'Tailwind CSS',
+  'MongoDB',
+  'GCP',
+  'REST APIs',
+  'Figma',
+  'Git',
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vincent Tse</title>
+    <!-- Without JavaScript every section stays visible; with it, the nav works as tabs. -->
+    <script is:inline>
+      document.documentElement.classList.add('tabs');
+    </script>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#212121" />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <link rel="canonical" href={new URL(`${base}/`, Astro.site)} />
+    <meta property="og:title" content="Vincent Tse" />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Electrolize&family=Lato:wght@400;700;900&family=Source+Code+Pro:wght@400;500;600&display=swap"
+    />
+  </head>
+  <body>
+    <div class="page">
+      <header class="sidebar">
+        <a class="logo" href={`${base}/`} aria-label="Vincent Tse, home">
+          <svg aria-hidden="true" width="44" height="40" viewBox="42 27 50 45" fill="none" stroke-width="1.6">
+            <g transform="matrix(1 0 0 1 11.8361 -0.227686)">
+              <line x1="0" y1="-23.672159" x2="0" y2="23.672159" transform="matrix(0.866025 0.5 -0.5 0.866025 66.5 50.3463)" stroke="#F5F5F5"></line>
+              <line x1="0" y1="-23.672159" x2="0" y2="23.672159" transform="matrix(0.866025 -0.5 -0.5 -0.866025 42.8278 50.3463)" stroke="#F5F5F5"></line>
+              <line x1="-23.672159" y1="0" x2="23.672158" y2="0" transform="matrix(1.01804 0 0 1 54.6639 30.25)" stroke="#2296F3"></line>
+              <line x1="0" y1="-20.500691" x2="0" y2="20.363847" transform="matrix(1 0 0 1.01677 54.6639 50.4)" stroke="#2296F3"></line>
+            </g>
+          </svg>
+        </a>
+
+        <h1 class="hello">HI, I’M <span>VINCENT</span></h1>
+
+        <p class="tagline">
+          I’m a <strong>Software Engineer</strong> in San Jose, CA, working across React, React Native and Node.js.
+        </p>
+
+        <nav class="nav" aria-label="Sections">
+          {sections.map((section) => <a href={`#${section.id}`}>{section.label}</a>)}
+        </nav>
+
+        <div class="actions">
+          <a class="button primary" href={resume} target="_blank" rel="noreferrer">RESUME</a>
+          <a class="button" href="https://github.com/vincenttse15" target="_blank" rel="noreferrer">GitHub</a>
+          <a class="button" href="https://www.linkedin.com/in/vincent-tse-0084a7210/" target="_blank" rel="noreferrer">LinkedIn</a>
+        </div>
+      </header>
+
+      <main class="content">
+        <section id="about">
+          <h2 class="label">About</h2>
+          <div class="about">
+            <img
+              src="https://res.cloudinary.com/drlylnzt8/image/upload/v1627861857/portfolio/about/vincent_ld2otc.png"
+              alt="Vincent Tse"
+              width="120"
+              height="120"
+            />
+            <div>
+              <p>
+                I graduated from San Francisco State University with a B.S. in Computer Science in 2021 and have been
+                building for the web and mobile since. At <strong>Zync</strong> I worked across the stack, from Node.js
+                pipeline services to the mobile app, and I spent two years contracting on frontend for <strong>Riot Games</strong>.
+              </p>
+              <p>
+                These days I’m building <a href="#projects">RequestMe</a> with a friend and looking for my next
+                full-time role.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="projects">
+          <h2 class="label">Projects</h2>
+          <article class="project">
+            <div class="project-header">
+              <img src={`${base}/requestme-icon.png`} alt="RequestMe app icon" width="96" height="96" />
+              <div>
+                <h3>RequestMe</h3>
+                <p>Restaurant bill splitting for iOS and Android</p>
+              </div>
+            </div>
+            <ol class="steps">
+              {steps.map((step, index) => (
+                <li>
+                  <span>{String(index + 1).padStart(2, '0')}</span>
+                  {step}
+                </li>
+              ))}
+            </ol>
+            <div class="project-body">
+              <div class="meta">Aug 2026 – Present · Side Project</div>
+              <p>
+                Co-built and published with React Native and Expo. On-device OCR reads the receipt, you assign items
+                person by person, and payment requests hand off to Venmo, PayPal and Cash App with amounts prefilled,
+                plus Zelle contact details. There is no backend and no user accounts: all data stays on the device.
+              </p>
+              <div class="project-links">
+                <a href="https://apps.apple.com/us/app/requestme-split-bills/id6808917532" target="_blank" rel="noreferrer">App Store</a>
+                <a href="https://play.google.com/store/apps/details?id=com.requestme.splitbills&hl=en_US" target="_blank" rel="noreferrer">Google Play</a>
+                <a href="https://requestme.org" target="_blank" rel="noreferrer">requestme.org</a>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section id="experience">
+          <h2 class="label">Experience</h2>
+          <ol class="jobs">
+            {jobs.map((job) => (
+              <li class="job">
+                <span class="dates">{job.dates}</span>
+                <div>
+                  <h3>{job.role} · <span>{job.company}</span></h3>
+                  <p>{job.summary}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <ul class="tools" aria-label="Tools">
+            {tools.map((tool) => <li>{tool}</li>)}
+          </ul>
+        </section>
+
+        <section id="contact" class="contact">
+          <h2>GET IN TOUCH</h2>
+          <p>I’m looking for full-time software engineering roles. The fastest way to reach me is email.</p>
+          <a class="button primary" href={`mailto:${email}`}>{email}</a>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      // The nav works as tabs: one section shows at a time, and the URL hash remembers which.
+      const sections = [...document.querySelectorAll<HTMLElement>('.content section')];
+      const links = [...document.querySelectorAll<HTMLAnchorElement>('.nav a')];
+      const ids = sections.map((section) => section.id);
+
+      const show = (id: string) => {
+        const current = ids.includes(id) ? id : ids[0];
+        sections.forEach((section) => section.classList.toggle('current', section.id === current));
+        links.forEach((link) => {
+          if (link.hash === `#${current}`) link.setAttribute('aria-current', 'page');
+          else link.removeAttribute('aria-current');
+        });
+      };
+
+      // Any in-page link to a section (the nav, or "RequestMe" in About) switches tabs.
+      document.addEventListener('click', (event) => {
+        const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+        if (!link || !ids.includes(link.hash.slice(1))) return;
+        event.preventDefault();
+        if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+        show(link.hash.slice(1));
+        // On phones the tabs sit above the content, so bring the new section into view.
+        const content = document.querySelector<HTMLElement>('.content');
+        if (content && content.getBoundingClientRect().top < 0) content.scrollIntoView();
+      });
+
+      // Back and forward buttons, and links that open the page on a given tab.
+      window.addEventListener('popstate', () => show(location.hash.slice(1)));
+      show(location.hash.slice(1));
+    </script>
+  </body>
+</html>
